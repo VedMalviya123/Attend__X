@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AttendX | Smart Attendance</title>
+<meta name="description" content="AttendX smart attendance portal with secure login, location verification and face verification.">
+<style>
+:root{--bg:#f5f8ff;--surface:#fff;--text:#14213d;--muted:#64748b;--border:#e2e8f0;--primary:#2563eb;--primary2:#1d4ed8;--soft:#eff6ff;--success:#059669;--danger:#dc2626;--shadow:0 20px 60px rgba(30,64,175,.10)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 10% 10%,#dbeafe 0,transparent 30%),radial-gradient(circle at 90% 0,#e0e7ff 0,transparent 30%),var(--bg);color:var(--text);min-height:100vh}button,input{font:inherit}.hidden{display:none!important}
+.header{height:76px;background:rgba(255,255,255,.84);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#60a5fa);display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;box-shadow:0 8px 22px rgba(37,99,235,.25)}.logo{font-size:25px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--primary)}.header-right{display:flex;align-items:center;gap:12px}.header small{color:var(--muted)}
+.theme,.ghost{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer}.container{max-width:1120px;margin:0 auto;padding:52px 24px}.card{background:rgba(255,255,255,.94);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}.auth{max-width:760px;margin:15px auto;padding:46px}.center{text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--soft);color:var(--primary);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:18px}.title{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px}.subtitle{line-height:1.65;color:var(--muted);max-width:620px;margin:0 auto 30px}.options{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}.role{padding:26px;border-radius:18px;border:1px solid var(--border);background:#fff;cursor:pointer;transition:.2s;position:relative;overflow:hidden}.role:hover{border-color:#93c5fd;transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,99,235,.10)}.role-icon{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:25px;margin-bottom:18px}.role h3{font-size:19px;margin-bottom:6px}.muted{color:var(--muted)}
+.back{border:0;background:none;color:var(--primary);cursor:pointer;font-weight:700;margin-bottom:20px}.login-card{max-width:470px;margin:35px auto;padding:38px}.login-head{margin-bottom:22px}.login-head h1{font-size:30px;margin-bottom:8px}.field{margin:17px 0}label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;outline:none;background:#fff;color:var(--text)}input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,.09)}.btn{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-weight:800;cursor:pointer;margin-top:10px;box-shadow:0 9px 22px rgba(37,99,235,.20)}.btn:hover{filter:brightness(1.04)}.secondary{background:var(--soft);color:var(--primary);box-shadow:none}.error{background:#fef2f2;color:#b91c1c;padding:11px 12px;border-radius:10px;margin-top:14px;font-size:14px}.hint{margin-top:16px;padding:12px;border-radius:12px;background:#f8fafc;color:var(--muted);font-size:13px}
+.dashboard{display:none}.topline{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.topline h1{font-size:30px;letter-spacing:-.8px}.topline p{margin-top:5px}.profile{padding:25px;display:flex;align-items:center;gap:20px;margin-bottom:25px}.avatar{width:82px;height:82px;border-radius:20px;object-fit:cover;background:linear-gradient(135deg,#dbeafe,#93c5fd);display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--primary);flex:none}.badge{display:inline-flex;padding:6px 10px;background:#ecfdf5;color:#047857;border-radius:999px;font-size:12px;font-weight:800;margin-top:8px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{padding:7px 10px;border-radius:999px;background:#f8fafc;border:1px solid var(--border);font-size:12px;color:#475569}.section-title{margin:30px 0 14px}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.slot{border:1px solid var(--border);background:rgba(255,255,255,.95);padding:20px;border-radius:17px;cursor:pointer;text-align:left;transition:.2s}.slot:hover{border-color:#93c5fd;background:var(--soft);transform:translateY(-2px)}.slot strong{display:block;font-size:17px;margin-bottom:7px}.slot span{color:var(--muted);font-size:13px}.slot .live{display:inline-block;margin-top:13px;font-size:11px;font-weight:800;color:var(--success)}.slot.locked{opacity:.72;cursor:not-allowed;background:#f8fafc}.slot.closed{opacity:.55;cursor:not-allowed}.slot.marked{opacity:.8;cursor:not-allowed;background:#ecfdf5;border-color:#86efac}.slot.marked .slotState{color:var(--success)}.slot.open{border-color:#86efac;background:#f0fdf4;cursor:pointer}.slot.open:hover{border-color:#22c55e;background:#ecfdf5}.slotTop{display:flex;align-items:center;justify-content:space-between;gap:8px}.slotState{font-size:11px!important;font-weight:900;color:var(--muted)}.slot.open .slotState{color:var(--success)}.slot.closed .slotState{color:var(--danger)}.clockBar{margin:0 0 18px;padding:13px 16px;border-radius:14px;background:rgba(239,246,255,.95);border:1px solid #dbeafe;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.serverClock{font-weight:800}.clockNote{font-size:12px;color:var(--muted)}
+.teacher-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stat{padding:23px}.stat b{font-size:32px;display:block;margin-top:8px}.records{margin-top:20px;padding:24px;overflow:auto}.records table{width:100%;border-collapse:collapse;min-width:650px}.records th,.records td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:13px}.records th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.present{color:var(--success);font-weight:800}.rejected{color:var(--danger);font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modalbox{max-width:600px;width:100%;padding:30px;text-align:center}.loader{width:44px;height:44px;border:4px solid #dbeafe;border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite;margin:24px auto}@keyframes spin{to{transform:rotate(360deg)}}.status{padding:15px;border-radius:12px;background:var(--soft);margin-top:15px;line-height:1.55}.videoWrap{position:relative;margin:20px auto 0;max-width:430px;aspect-ratio:4/3;background:#071326;border-radius:18px;overflow:hidden}.videoWrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.faceGuide{position:absolute;left:50%;top:50%;width:52%;height:72%;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:48%;box-shadow:0 0 0 9999px rgba(0,0,0,.18)}.footer{text-align:center;color:var(--muted);font-size:12px;margin:35px 0 10px}
+@media(max-width:760px){.options,.slots,.teacher-grid{grid-template-columns:1fr}.container{padding:30px 16px}.header{padding:0 18px}.header small{display:none}.auth{padding:30px 22px}.profile{align-items:flex-start}.topline{align-items:flex-start;flex-direction:column}.topline .btn{width:100%!important}.login-card{padding:28px 22px}}
+
+body.dark{--bg:#0b1220;--surface:#111827;--text:#e5e7eb;--muted:#94a3b8;--border:#263449;--primary:#60a5fa;--primary2:#3b82f6;--soft:#172554;--success:#34d399;--danger:#f87171;--shadow:0 20px 60px rgba(0,0,0,.35);background:radial-gradient(circle at 10% 10%,#172554 0,transparent 30%),radial-gradient(circle at 90% 0,#1e1b4b 0,transparent 30%),var(--bg);color:var(--text)}
+body.dark .header{background:rgba(15,23,42,.88)}
+body.dark .card{background:rgba(17,24,39,.94)}
+body.dark .role,body.dark .slot{background:#111827;color:var(--text)}
+body.dark .slot.locked{background:#0f172a}
+body.dark .slot.open{background:#052e1b}
+body.dark input{background:#0f172a;color:var(--text)}
+body.dark .hint,body.dark .chip{background:#0f172a;color:var(--muted)}
+body.dark .clockBar{background:rgba(23,37,84,.8);border-color:#1e3a8a}
+body.dark .badge{background:#052e1b;color:#6ee7b7}
+body.dark .secondary{background:#172554;color:#93c5fd}
+body.dark .theme{background:#111827}
+
+/* AttendX opening splash screen */
+#splashScreen{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .8s cubic-bezier(.22,1,.36,1),visibility 0s linear .8s}
+#splashScreen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(37,99,235,.12),transparent 55%);pointer-events:none}
+.splashContent{width:min(88vw,760px);display:flex;align-items:center;justify-content:center;transform:scale(.94);opacity:0;animation:splashEnter .9s cubic-bezier(.22,1,.36,1) .1s forwards}
+.splashLogo{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;filter:drop-shadow(0 18px 45px rgba(37,99,235,.14))}
+#splashScreen.splashExit .splashContent{animation:splashExit .8s cubic-bezier(.22,1,.36,1) forwards}
+#splashScreen.splashExit{opacity:0;visibility:hidden}
+@keyframes splashEnter{0%{opacity:0;transform:scale(.88) translateY(22px)}60%{opacity:1;transform:scale(1.02) translateY(0)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes splashExit{0%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(1.08) translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#splashScreen,.splashContent{animation:none!important;transition:none!important}.splashContent{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div id="splashScreen" aria-label="AttendX loading screen">
+  <div class="splashContent">
+    <img class="splashLogo" src="assets/attendx-splash.jpg" alt="AttendX logo">
+  </div>
+</div>
+
+<header class="header"><div class="brand"><div class="brandmark">✓</div><div class="logo">Attend<span>X</span></div></div><div class="header-right"><small id="headerText">Smart Attendance Portal</small><button class="theme" onclick="toggleTheme()" id="themeBtn">🌙</button></div></header>
+<main class="container">
+<section id="home" class="card auth center"><div class="eyebrow">● Secure attendance platform</div><h1 class="title">Attendance, verified.</h1><p class="subtitle">A modern attendance portal for students and teachers with account authentication, location verification and camera-based verification.</p><div class="options"><div class="role" onclick="showLogin('student')"><div class="role-icon">🎓</div><h3>Student Portal</h3><p class="muted">View your profile, timetable and mark attendance.</p></div><div class="role" onclick="showLogin('teacher')"><div class="role-icon">👨‍🏫</div><h3>Teacher Portal</h3><p class="muted">Monitor attendance records and manage classes.</p></div></div><div class="footer">AttendX • Smart Attendance</div></section>
+<section id="login" class="card login-card hidden"><button class="back" onclick="goHome()">← Back</button><div class="login-head"><h1 id="loginTitle">Student Login</h1><p class="muted">Sign in to continue to your portal.</p></div><div class="field"><label id="idLabel">Student ID</label><input id="userId" placeholder="Enter Student ID" autocomplete="username"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="Enter Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div><button class="btn" onclick="login()">Sign in</button><div id="error" class="error hidden">Invalid ID or password.</div><div class="hint">Your account details are verified securely by the AttendX backend.</div></section>
+<section id="studentDash" class="dashboard"><div class="topline"><div><h1>Good to see you 👋</h1><p class="muted">Student dashboard</p></div><button class="btn secondary" style="width:auto;margin:0;padding:10px 16px" onclick="logout()">Logout</button></div><div class="card profile"><img id="studentPhoto" class="avatar" alt="Student profile"/><div><h2 id="studentName">Student</h2><p class="muted">Student ID: <b id="studentId"></b></p><div class="meta"><span class="chip" id="studentDept"></span><span class="chip" id="studentYear"></span></div><span class="badge">● Account verified</span></div></div><h2 class="section-title">Today's attendance slots</h2><p class="muted" style="margin-bottom:15px">Only the currently scheduled slot can be opened. Unlocking is controlled by the AttendX server clock.</p><div class="clockBar"><div><div class="serverClock" id="serverClock">Server time: synchronizing…</div><div class="clockNote">India Standard Time (IST) • Device time is not used for unlocking.</div></div><div class="clockNote" id="slotCountdown">Checking schedule…</div></div><div class="slots" id="attendanceSlots">
+  <div class="slot locked" data-slot-id="slot-1000"><div class="slotTop"><strong>10:00 AM – 11:00 AM</strong><span class="slotState">🔒 LOCKED</span></div><span>Attendance opens for the first 30 minutes</span><span class="live">Starts at 10:00 AM</span></div>
+  <div class="slot locked" data-slot-id="slot-1100"><div class="slotTop"><strong>11:00 AM – 12:00 PM</strong><span class="slotState">🔒 LOCKED</span></div><span>Attendance opens for the first 30 minutes</span><span class="live">Starts at 11:00 AM</span></div>
+  <div class="slot locked" data-slot-id="slot-1200"><div class="slotTop"><strong>12:00 PM – 1:00 PM</strong><span class="slotState">🔒 LOCKED</span></div><span>Attendance opens for the first 30 minutes</span><span class="live">Starts at 12:00 PM</span></div>
+  <div class="slot locked" data-slot-id="slot-1300"><div class="slotTop"><strong>1:00 PM – 2:00 PM</strong><span class="slotState">🔒 LOCKED</span></div><span>Attendance opens for the first 30 minutes</span><span class="live">Starts at 1:00 PM</span></div>
+  <div class="slot locked" data-slot-id="slot-1400"><div class="slotTop"><strong>2:00 PM – 3:00 PM</strong><span class="slotState">🔒 LOCKED</span></div><span>Attendance opens for the first 30 minutes</span><span class="live">Starts at 2:00 PM</span></div>
+  <div class="slot locked" data-slot-id="slot-1600"><div class="slotTop"><strong>4:00 PM – 5:00 PM</strong><span class="slotState">🔒 LOCKED</span></div><span>Attendance opens for the first 30 minutes</span><span class="live">Starts at 4:00 PM</span></div>
+</div><div class="card records"><h2>Recent attendance</h2><div id="studentRecords" class="muted" style="margin-top:10px">Loading…</div></div></section>
+<section id="teacherDash" class="dashboard"><div class="topline"><div><h1>Teacher Dashboard</h1><p class="muted">Attendance management overview</p></div><button class="btn secondary" style="width:auto;margin:0;padding:10px 16px" onclick="logout()">Logout</button></div><div class="teacher-grid"><div class="card stat"><span class="muted">Today's Classes</span><b>5</b></div><div class="card stat"><span class="muted">Attendance Records</span><b id="teacherTotal">0</b></div><div class="card stat"><span class="muted">Present</span><b id="teacherPresent">0</b></div></div><div class="card records"><h2>Attendance records</h2><div id="teacherRecords" class="muted" style="margin-top:12px">Loading…</div></div></section>
+</main>
+<div id="gpsModal" class="modal"><div class="card modalbox"><h2>Location verification</h2><p class="muted" style="margin-top:8px">Selected slot: <b id="selectedSlot"></b></p><div id="gpsLoader" class="loader"></div><div id="gpsStatus" class="status">Requesting your device location…</div><button class="btn secondary" onclick="closeGPS()">Cancel</button></div></div>
+<div id="faceModal" class="modal"><div class="card modalbox"><h2>Face verification</h2><p class="muted" style="margin-top:8px">Keep your face centered in the guide. AttendX compares the live camera face with the registered photo for this student ID.</p><div class="videoWrap"><video id="camera" autoplay playsinline muted></video><div class="faceGuide"></div></div><div id="faceStatus" class="status">Camera access is required.</div><button id="retryFaceBtn" class="btn" style="display:none" onclick="retryFace()">↻ Retry face verification</button><button class="btn secondary" onclick="closeFace()">Cancel</button></div></div>
+<script>
+(function(){
+  const splash=document.getElementById('splashScreen');
+  if(!splash) return;
+  const start=performance.now();
+  const showFor=3000;
+  const exit=()=>{
+    if(splash.classList.contains('splashExit')) return;
+    splash.classList.add('splashExit');
+    window.setTimeout(()=>splash.remove(),850);
+  };
+  const wait=Math.max(0,showFor-(performance.now()-start));
+  window.setTimeout(exit,wait);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
+<script>
+let role='',selectedSlot='',cameraStream=null,currentLocation=null,token=localStorage.getItem('attendxToken'),currentProfile=null,faceModelsReady=false,faceReferenceDescriptor=null,blinkDetected=false;
+const API='/api';
+const FACE_MODEL_URL='https://cdn.jsdelivr.net/gh/vladmandic/face-api@1.7.12/model';
+
+async function ensureFaceModels(){
+  if(faceModelsReady) return;
+  if(typeof faceapi==='undefined') throw new Error('Face verification library failed to load.');
+  const modelPath=FACE_MODEL_URL;
+  await Promise.all([
+    faceapi.nets.tinyFaceDetector.loadFromUri(modelPath),
+    faceapi.nets.faceLandmark68Net.loadFromUri(modelPath),
+    faceapi.nets.faceRecognitionNet.loadFromUri(modelPath)
+  ]);
+  faceModelsReady=true;
+}
+
+function eyeAspectRatio(points){
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  return (dist(points[1],points[5])+dist(points[2],points[4]))/(2*dist(points[0],points[3]));
+}
+
+async function detectBlink(timeoutMs=7000){
+  const video=document.getElementById('camera');
+  const status=document.getElementById('faceStatus');
+  const start=performance.now();
+  let wasOpen=false;
+  let closedFrames=0;
+  while(performance.now()-start<timeoutMs){
+    const result=await faceapi.detectSingleFace(video,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:0.5})).withFaceLandmarks();
+    if(result){
+      const lm=result.landmarks.positions;
+      const left=eyeAspectRatio([lm[36],lm[37],lm[38],lm[39],lm[40],lm[41]]);
+      const right=eyeAspectRatio([lm[42],lm[43],lm[44],lm[45],lm[46],lm[47]]);
+      const ear=(left+right)/2;
+      if(ear>0.23){ wasOpen=true; closedFrames=0; }
+      else if(wasOpen){
+        closedFrames++;
+        if(closedFrames>=2){
+          blinkDetected=true;
+          return true;
+        }
+      }
+      status.innerHTML='✓ Face detected.<br><br><b>Liveness check:</b> please blink once.';
+    }else{
+      status.innerHTML='Please keep one face centered in the guide.<br><br><b>Liveness check:</b> blink once.';
+    }
+    await new Promise(r=>setTimeout(r,120));
+  }
+  return false;
+}
+
+function applySavedTheme(){const isDark=localStorage.getItem('attendxTheme')==='dark';document.body.classList.toggle('dark',isDark);const b=document.getElementById('themeBtn');if(b)b.textContent=isDark?'☀️':'🌙';}
+function toggleTheme(){const isDark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',isDark);localStorage.setItem('attendxTheme',isDark?'dark':'light');document.getElementById('themeBtn').textContent=isDark?'☀️':'🌙'}
+applySavedTheme();
+function showLogin(type){role=type;document.getElementById('home').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('loginTitle').textContent=type==='student'?'Student Login':'Teacher Login';document.getElementById('idLabel').textContent=type==='student'?'Student ID':'Teacher ID';document.getElementById('userId').placeholder=type==='student'?'Enter Student ID':'Enter Teacher ID';document.getElementById('error').classList.add('hidden');document.getElementById('userId').focus()}
+function goHome(){document.getElementById('login').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
+async function login(){const id=document.getElementById('userId').value.trim(),password=document.getElementById('password').value;const err=document.getElementById('error');err.classList.add('hidden');if(!id||!password){err.textContent='Please enter your ID and password.';err.classList.remove('hidden');return}try{const r=await fetch(API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role,id,password})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Login failed');token=data.token;localStorage.setItem('attendxToken',token);document.getElementById('login').classList.add('hidden');document.getElementById('headerText').textContent=role==='student'?'Student Portal':'Teacher Portal';if(role==='student')showStudent(data.profile);else showTeacher(data.profile)}catch(e){err.textContent=e.message;err.classList.remove('hidden')}}
+function showStudent(p){currentProfile=p;faceReferenceDescriptor=null;clearInterval(scheduleTimer);syncAttendanceSchedule();scheduleTimer=setInterval(()=>{renderAttendanceSchedule();if(Math.abs(serverClockOffsetMs)>1000)syncAttendanceSchedule()},1000);document.getElementById('studentDash').style.display='block';document.getElementById('teacherDash').style.display='none';document.getElementById('studentName').textContent=p.name;document.getElementById('studentId').textContent=p.id;document.getElementById('studentDept').textContent=p.department;document.getElementById('studentYear').textContent='Year '+p.year;const img=document.getElementById('studentPhoto');img.removeAttribute('src');img.style.display='none';if(p.faceImage){fetch(API+'/student/photo',{headers:authHeaders()}).then(r=>{if(!r.ok)throw new Error('photo');return r.blob()}).then(blob=>{img.src=URL.createObjectURL(blob);img.style.display='block'}).catch(()=>{});}loadStudentRecords()}
+function showTeacher(){document.getElementById('teacherDash').style.display='block';document.getElementById('studentDash').style.display='none';loadTeacherRecords()}
+function authHeaders(){return {'Authorization':'Bearer '+token,'Content-Type':'application/json'}}
+async function loadStudentRecords(){try{const r=await fetch(API+'/attendance/student',{headers:authHeaders()});const rows=await r.json();const el=document.getElementById('studentRecords');if(!rows.length){el.textContent='No attendance marked yet.';return}el.innerHTML='<table><thead><tr><th>Slot</th><th>Status</th><th>Distance</th><th>Time</th></tr></thead><tbody>'+rows.slice(0,10).map(x=>`<tr><td>${x.slot}</td><td class="${x.status==='present'?'present':'rejected'}">${x.status}</td><td>${Math.round(x.distanceMeters)} m</td><td>${new Date(x.markedAt).toLocaleString()}</td></tr>`).join('')+'</tbody></table>'}catch{document.getElementById('studentRecords').textContent='Unable to load attendance records.'}}
+async function loadTeacherRecords(){try{const r=await fetch(API+'/teacher/attendance',{headers:authHeaders()});const rows=await r.json();document.getElementById('teacherTotal').textContent=rows.length;document.getElementById('teacherPresent').textContent=rows.filter(x=>x.status==='present').length;const el=document.getElementById('teacherRecords');if(!rows.length){el.textContent='No attendance records yet.';return}el.innerHTML='<table><thead><tr><th>Student</th><th>ID</th><th>Slot</th><th>GPS</th><th>Face</th><th>Status</th></tr></thead><tbody>'+rows.map(x=>`<tr><td>${x.name||'Unknown'}</td><td>${x.studentId}</td><td>${x.slot}</td><td>${Math.round(x.distanceMeters)} m</td><td>${x.faceVerified?'Verified':'Not verified'}</td><td class="${x.status==='present'?'present':'rejected'}">${x.status}</td></tr>`).join('')+'</tbody></table>'}catch{document.getElementById('teacherRecords').textContent='Unable to load records.'}}
+
+let latestSchedule=[], scheduleTimer=null, serverClockOffsetMs=0;
+
+async function syncAttendanceSchedule(){
+  if(!token || role!=='student') return;
+  try{
+    const r=await fetch(API+'/attendance/schedule',{headers:authHeaders()});
+    if(!r.ok) return;
+    const data=await r.json();
+    latestSchedule=data.schedule||[];
+    // Offset is calculated from the trusted server timestamp. The browser
+    // clock is never used to decide whether a slot is open.
+    serverClockOffsetMs=data.serverTimeMs-Date.now();
+    renderAttendanceSchedule();
+  }catch(e){
+    document.getElementById('serverClock').textContent='Server time: unavailable';
+  }
+}
+
+function trustedNowMs(){ return Date.now()+serverClockOffsetMs; }
+
+function renderAttendanceSchedule(){
+  const now=trustedNowMs();
+  let active=null;
+  latestSchedule.forEach(slot=>{
+    const el=document.querySelector(`[data-slot-id="${slot.id}"]`);
+    if(!el)return;
+    const state=slot.marked?'marked':(now<slot.startMs?'locked':now<slot.endMs?'open':'closed');
+    el.className='slot '+state;
+    el.onclick=state==='open'?()=>startGPS(slot.id):()=>{};
+    const stateEl=el.querySelector('.slotState');
+    const liveEl=el.querySelector('.live');
+    if(state==='marked'){
+      stateEl.textContent='✓ ATTENDANCE RECORDED';
+      liveEl.textContent='Already marked for today';
+    }else if(state==='open'){
+      stateEl.textContent='● OPEN NOW';
+      liveEl.textContent='Closes in '+formatDuration(slot.endMs-now);
+      active=slot;
+    }else if(state==='locked'){
+      stateEl.textContent='🔒 LOCKED';
+      liveEl.textContent='Opens in '+formatDuration(slot.startMs-now);
+    }else{
+      stateEl.textContent='✓ CLOSED';
+      liveEl.textContent='Attendance window ended';
+    }
+  });
+
+  const d=new Date(now);
+  document.getElementById('serverClock').textContent='Server time: '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  document.getElementById('slotCountdown').textContent=active
+    ? 'Current attendance window: '+formatDuration(active.endMs-now)+' remaining'
+    : 'No attendance window is currently open';
+}
+
+function formatDuration(ms){
+  const total=Math.max(0,Math.ceil(ms/1000));
+  const h=Math.floor(total/3600), m=Math.floor((total%3600)/60), s=total%60;
+  return h?`${h}h ${m}m`:m?`${m}m ${s}s`:`${s}s`;
+}
+
+function startGPS(slotId){
+ const slot=latestSchedule.find(s=>s.id===slotId);
+ if(!slot || slot.marked){
+  alert('Attendance for this slot has already been recorded today.');
+  return;
+ }
+ if(slot.state!=='open'){
+  alert('This attendance slot is locked. Please wait until its scheduled start time.');
+  return;
+ }
+ selectedSlot=slot.id;
+ document.getElementById('selectedSlot').textContent=slot.label;
+ document.getElementById('gpsModal').style.display='flex';
+ document.getElementById('gpsLoader').style.display='block';
+ const status=document.getElementById('gpsStatus');
+ status.textContent='Requesting your device location…';
+ if(!navigator.geolocation){status.textContent='Location is not supported by this browser.';document.getElementById('gpsLoader').style.display='none';return}
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  currentLocation={latitude:pos.coords.latitude,longitude:pos.coords.longitude};
+  document.getElementById('gpsLoader').style.display='none';
+  status.innerHTML='✓ <b>Location captured.</b><br>Accuracy: '+Math.round(pos.coords.accuracy)+' m';
+  try{await fetch(API+'/student/location',{method:'POST',headers:authHeaders(),body:JSON.stringify(currentLocation)})}catch{}
+  setTimeout(()=>{closeGPS();openFace()},700);
+ },()=>{
+  document.getElementById('gpsLoader').style.display='none';
+  status.innerHTML='Location permission was not granted.<br><br>Allow location access and try again.';
+ },{enableHighAccuracy:true,timeout:10000,maximumAge:0})
+}
+
+async function loadReferenceDescriptor(){
+ if(faceReferenceDescriptor)return faceReferenceDescriptor;
+ const r=await fetch(API+'/student/photo',{headers:{'Authorization':'Bearer '+token}});
+ if(!r.ok)throw new Error('Registered face photo could not be loaded.');
+ const blob=await r.blob();
+ const url=URL.createObjectURL(blob);
+ try{
+  const img=await faceapi.fetchImage(url);
+  const result=await faceapi.detectSingleFace(img,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:0.45}))
+    .withFaceLandmarks().withFaceDescriptor();
+  if(!result)throw new Error('No face was found in the registered photo.');
+  faceReferenceDescriptor=result.descriptor;
+  return faceReferenceDescriptor;
+ }finally{URL.revokeObjectURL(url)}
+}
+
+async function compareLiveFace(){
+ const video=document.getElementById('camera');
+ const result=await faceapi.detectSingleFace(video,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:0.5}))
+   .withFaceLandmarks().withFaceDescriptor();
+ if(!result)return {matched:false,reason:'No face detected. Please center your face inside the guide and retry.'};
+ const reference=await loadReferenceDescriptor();
+ const distance=faceapi.euclideanDistance(reference,result.descriptor);
+ const threshold=0.55;
+ return {matched:distance<=threshold,distance};
+}
+
+async function submitAttendanceAfterFace(status){
+ if(!currentLocation){status.innerHTML='✕ Location data is missing. Please retry the attendance process.';return}
+ if(!blinkDetected){status.innerHTML='✕ Liveness check was not completed. Please blink once and retry.';document.getElementById('retryFaceBtn').style.display='block';return}
+ status.innerHTML='✓ Face matched.<br>✓ Blink detected.<br><br><span class="muted">Marking attendance…</span>';
+ try{
+  const r=await fetch(API+'/attendance',{method:'POST',headers:authHeaders(),body:JSON.stringify({slot:selectedSlot,...currentLocation,faceVerified:true,livenessVerified:true})});
+  const d=await r.json();
+  if(d.ok){
+   status.innerHTML='✓ <strong>Attendance marked as present.</strong><br><br>GPS: verified<br>Face: matched';
+   document.getElementById('retryFaceBtn').style.display='none';
+   loadStudentRecords();
+  }else{
+   status.innerHTML='✕ '+(d.message||'Attendance could not be marked.');
+   document.getElementById('retryFaceBtn').style.display='block';
+  }
+ }catch(e){
+  status.innerHTML='✕ Unable to submit attendance to the server.<br><br>Please retry.';
+  document.getElementById('retryFaceBtn').style.display='block';
+ }
+}
+
+async function openFace(){
+ document.getElementById('faceModal').style.display='flex';
+ const status=document.getElementById('faceStatus');
+ const retry=document.getElementById('retryFaceBtn');
+ retry.style.display='none';
+ blinkDetected=false;
+ status.textContent='Loading face-verification AI…';
+ try{
+  await ensureFaceModels();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Camera access is not supported by this browser.');
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:540}},audio:false});
+  const video=document.getElementById('camera');
+  video.srcObject=cameraStream;
+  await video.play();
+  status.innerHTML='✓ Camera ready.<br><br><b>Liveness check:</b> keep your face centered and blink once.';
+  await new Promise(r=>setTimeout(r,900));
+  const live=await detectBlink(7000);
+  if(!live){
+   status.innerHTML='✕ <strong>Blink not detected.</strong><br><br>Please keep your face visible and blink once, then retry.';
+   retry.style.display='block';
+   return;
+  }
+  status.innerHTML='✓ Blink detected.<br><br>Checking your face against the registered photo…';
+  await new Promise(r=>setTimeout(r,300));
+  const result=await compareLiveFace();
+  if(!result.matched){
+   status.innerHTML='✕ <strong>Face does not match the registered photo.</strong><br><br>Please retry.';
+   retry.style.display='block';
+   return;
+  }
+  await submitAttendanceAfterFace(status);
+ }catch(e){
+  console.error(e);
+  status.innerHTML='✕ Face/liveness verification could not be completed.<br><br><span class="muted">'+(e.message||'Check camera permission, internet connection, and registered face photo.')+'</span><br><br>Please retry.';
+  retry.style.display='block';
+ }
+}
+
+async function retryFace(){
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ document.getElementById('retryFaceBtn').style.display='none';
+ openFace();
+}
+function closeGPS(){
+ const modal=document.getElementById('gpsModal');
+ if(modal) modal.style.display='none';
+ const loader=document.getElementById('gpsLoader');
+ if(loader) loader.style.display='none';
+}
+function closeFace(){
+ const modal=document.getElementById('faceModal');
+ if(modal) modal.style.display='none';
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+ blinkDetected=false;
+}
+function logout(){
+ clearInterval(scheduleTimer);
+ scheduleTimer=null;
+ latestSchedule=[];
+ closeGPS();
+ closeFace();
+ localStorage.removeItem('attendxToken');
+ token=null;
+ role='';
+ selectedSlot='';
+ currentLocation=null;
+ currentProfile=null;
+ faceReferenceDescriptor=null;
+ document.getElementById('studentDash').style.display='none';
+ document.getElementById('teacherDash').style.display='none';
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+ document.getElementById('headerText').textContent='Smart Attendance Portal';
+ document.getElementById('userId').value='';
+ document.getElementById('password').value='';
+ document.getElementById('error').classList.add('hidden');
+}
+</script>
+</body>
+</html>
